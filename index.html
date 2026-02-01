@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Will you be my Valentine?</title>
+<style>
+  :root{
+    --bg-1: #ffdde1;
+    --bg-2: #fce7f3;
+    --card: rgba(255,255,255,0.92);
+    --accent1: #ff6f9a;
+    --accent2: #7a3ff5;
+    --muted: #4b5563;
+    --yes: #0b7a6f;
+    --shadow: 0 12px 30px rgba(15,23,42,0.12);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--bg-1),var(--bg-2)); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;box-sizing:border-box;position:relative;overflow:hidden;}
+
+  .floating-heart{ position:absolute; opacity:0.12; filter:blur(0.5px); transform-origin:center; animation: floatUp linear infinite; pointer-events:none;}
+  @keyframes floatUp { from { transform: translateY(10vh) scale(.9); opacity:0;} 10%{opacity:0.06;} 50%{opacity:0.14;} to{ transform: translateY(-120vh) scale(1.15); opacity:0;} }
+
+  .card{ width:100%; max-width:840px; background:var(--card); border-radius:18px; padding:36px; box-shadow:var(--shadow); display:flex; gap:22px; align-items:center; justify-content:center; flex-direction:column; position:relative; overflow:visible; backdrop-filter: blur(6px) saturate(1.06); }
+
+  .icon-wrap{ width:110px;height:110px;border-radius:50%; display:flex;align-items:center;justify-content:center; background:linear-gradient(180deg,#fff 0%, #fff9fb 100%); box-shadow: 0 8px 22px rgba(120,40,90,0.06); margin-bottom:10px; transform:translateZ(0); }
+
+  h1{ font-size:1.9rem; margin:8px 0 8px 0; color: #081024; text-align:center; line-height:1.06; letter-spacing: -0.2px; }
+  .sub{ color:var(--muted); font-size:0.96rem; margin-bottom:14px; text-align:center; }
+
+  .controls{ display:flex; gap:16px; align-items:center; justify-content:center; position:relative; min-height:58px; width:100%; max-width:520px; }
+  button{ border:0;outline:0;padding:12px 22px;border-radius:12px;font-weight:700;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease; user-select:none; font-size:1rem; }
+  .btn-yes{ background: linear-gradient(90deg,var(--accent1),var(--accent2)); color:white; box-shadow: 0 10px 20px rgba(127,45,134,0.14); }
+  .btn-yes:active{ transform: translateY(1px) scale(.995); }
+  .btn-no{ background:transparent; color:#24323f; border:1px solid rgba(36,50,63,0.08); padding:10px 18px; position:absolute; border-radius:12px; transition: transform .12s ease; }
+
+  .footer-note{ font-size:0.86rem; color:var(--muted); margin-top:14px; text-align:center; }
+
+  .fun-row{ display:flex; gap:12px; align-items:center; justify-content:center; margin-top:12px; }
+  .fun-icon{ width:56px; height:56px; transform-origin:center; }
+  .dance{ animation: danceY 700ms infinite ease-in-out; }
+  @keyframes danceY { 0%{ transform: translateY(0) rotate(-3deg) scale(1);} 50%{ transform: translateY(-10px) rotate(4deg) scale(1.06);} 100%{ transform: translateY(0) rotate(-3deg) scale(1);} }
+
+  .confetti{ position:fixed; width:10px;height:14px; z-index:9998; pointer-events:none; opacity:0.95; border-radius:2px; transform-origin:center; animation: confettiFall linear forwards; }
+  @keyframes confettiFall { to { transform: translateY(120vh) rotate(720deg); opacity:0; } }
+
+  canvas.fireworks{ position:fixed; top:0; left:0; width:100vw; height:100vh; pointer-events:none; z-index:9999; }
+
+  /* final details message */
+  .details {
+    margin-top:16px;
+    padding:14px 18px;
+    border-radius:12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,250,255,0.9));
+    box-shadow: 0 8px 18px rgba(120,40,90,0.06);
+    display:inline-block;
+    font-weight:600;
+    color:#1f2a37;
+    opacity:0;
+    transform: translateY(6px);
+    transition: opacity .45s ease, transform .45s ease;
+    text-align:center;
+  }
+  .details.show { opacity:1; transform: translateY(0); }
+
+  @media (max-width:540px){
+    .card{ padding:20px; border-radius:14px; }
+    h1{ font-size:1.35rem; }
+    .icon-wrap{ width:86px; height:86px; }
+    .fun-icon{ width:42px; height:42px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <svg class="floating-heart" style="left:8%; top:85%; width:140px; animation-duration:22s; opacity:0.08" viewBox="0 0 24 24">
+      <path fill="#ff86b2" d="M12 21s-7-4.35-9-7.33C.83 9.93 4 5 8 5c1.94 0 3 1.1 4 2 1-0.9 2.06-2 4-2 4 0 7.17 4.93 5 8.67C19 16.65 12 21 12 21z"/>
+    </svg>
+    <svg class="floating-heart" style="left:70%; top:90%; width:120px; animation-duration:26s; opacity:0.07" viewBox="0 0 24 24">
+      <path fill="#ff6f9a" d="M12 21s-7-4.35-9-7.33C.83 9.93 4 5 8 5c1.94 0 3 1.1 4 2 1-0.9 2.06-2 4-2 4 0 7.17 4.93 5 8.67C19 16.65 12 21 12 21z"/>
+    </svg>
+    <svg class="floating-heart" style="left:30%; top:88%; width:100px; animation-duration:20s; opacity:0.06" viewBox="0 0 24 24">
+      <path fill="#ff9ecb" d="M12 21s-7-4.35-9-7.33C.83 9.93 4 5 8 5c1.94 0 3 1.1 4 2 1-0.9 2.06-2 4-2 4 0 7.17 4.93 5 8.67C19 16.65 12 21 12 21z"/>
+    </svg>
+
+    <div class="card" id="card">
+      <!-- PAGE 1 -->
+      <div id="page1" class="page" data-title="Bhavesh, will you be my valentine?">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="76" height="76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="couple heart">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ff6f9a"/>
+                <stop offset="1" stop-color="#ff4d7e"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd6ec"/>
+                <stop offset="1" stop-color="#ffd4f2"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(12,8)">
+              <path d="M48 10 C30 -6 6 8 6 32 C6 62 48 88 48 88 C48 88 90 62 90 32 C90 8 66 -6 48 10 Z" fill="url(#g1)"/>
+              <g transform="translate(22,24)">
+                <circle cx="6" cy="6" r="6" fill="#fff"/>
+                <rect x="0" y="14" width="12" height="20" rx="6" fill="url(#g2)"/>
+              </g>
+              <g transform="translate(44,24)">
+                <circle cx="6" cy="6" r="6" fill="#fff"/>
+                <rect x="0" y="14" width="12" height="20" rx="6" fill="url(#g2)"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="headline1">Bhavesh, will you be my valentine?</h1>
+        <div class="sub">A small question with a big <strong style="color:var(--accent1)">♥</strong></div>
+
+        <div class="controls" id="controls1" aria-hidden="false">
+          <button class="btn-yes" id="yes1" aria-label="Yes — will you be my valentine?">Yes</button>
+          <button class="btn-no" id="no1" aria-label="No">No</button>
+        </div>
+
+        <div class="fun-row" id="fun1" style="display:none" aria-hidden="true">
+          <svg class="fun-icon" viewBox="0 0 24 24"><text x="50%" y="50%" text-anchor="middle" font-size="20" dy=".35em">👬</text></svg>
+          <svg class="fun-icon" viewBox="0 0 24 24"><text x="50%" y="50%" text-anchor="middle" font-size="20" dy=".35em">💃</text></svg>
+          <svg class="fun-icon" viewBox="0 0 24 24"><text x="50%" y="50%" text-anchor="middle" font-size="20" dy=".35em">❤️</text></svg>
+        </div>
+
+        <div class="footer-note">Tap the heart to make it official.</div>
+      </div>
+
+      <!-- PAGE 2 -->
+      <div id="page2" class="page" style="display:none" data-title="Will you go to prom with me tonight?">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="76" height="76" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="prom heart">
+            <defs>
+              <linearGradient id="g3" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd08a"/>
+                <stop offset="1" stop-color="#ff7aa2"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(12,8)">
+              <path d="M48 10 C30 -6 6 8 6 32 C6 62 48 88 48 88 C48 88 90 62 90 32 C90 8 66 -6 48 10 Z" fill="url(#g3)"/>
+              <text x="50%" y="60%" text-anchor="middle" font-size="34" dy=".1em">💃🕺</text>
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="headline2">Will you go to prom with me tonight?</h1>
+        <div class="sub">Say yes and let's make it a night to remember.</div>
+
+        <div class="controls" id="controls2" aria-hidden="true">
+          <button class="btn-yes" id="yes2" aria-label="Yes — prom tonight?">Yes</button>
+          <button class="btn-no" id="no2" aria-label="No">No</button>
+        </div>
+
+        <div class="fun-row" id="fun2" style="display:none" aria-hidden="true">
+          <svg class="fun-icon" viewBox="0 0 24 24"><text x="50%" y="50%" text-anchor="middle" font-size="20" dy=".35em">💑</text></svg>
+          <svg class="fun-icon" viewBox="0 0 24 24"><text x="50%" y="50%" text-anchor="middle" font-size="20" dy=".35em">🎉</text></svg>
+          <svg class="fun-icon" viewBox="0 0 24 24"><text x="50%" y="50%" text-anchor="middle" font-size="20" dy=".35em">🥂</text></svg>
+        </div>
+
+        <!-- final details area (hidden until final yes) -->
+        <div id="finalDetails" class="details" aria-live="polite" style="display:block; margin-top:10px; min-width:230px; max-width:86%;"></div>
+
+        <div class="footer-note">One night. One yes.</div>
+      </div>
+    </div>
+  </div>
+
+  <canvas class="fireworks" id="fw"></canvas>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+
+  const yes1 = document.getElementById('yes1');
+  const yes2 = document.getElementById('yes2');
+  const no1  = document.getElementById('no1');
+  const no2  = document.getElementById('no2');
+
+  const fun1 = document.getElementById('fun1');
+  const fun2 = document.getElementById('fun2');
+
+  const finalDetails = document.getElementById('finalDetails');
+
+  function makeEvasive(btn, container){
+    const parent = container;
+    parent.style.position = parent.style.position || 'relative';
+    btn.style.position = 'absolute';
+    btn.style.left = '62%';
+    btn.style.top = '12%';
+
+    function moveRandomly(){
+      const pad = 8;
+      const parentRect = parent.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const maxLeft = Math.max(0, parentRect.width - btnRect.width - pad);
+      const maxTop  = Math.max(0, parentRect.height - btnRect.height - pad);
+      let nx = Math.random() * maxLeft;
+      let ny = Math.random() * maxTop;
+      btn.style.left = (nx / parentRect.width) * 100 + '%';
+      btn.style.top  = (ny / parentRect.height) * 100 + '%';
+    }
+
+    btn.addEventListener('mouseenter', moveRandomly);
+    btn.addEventListener('touchstart', (e) => { e.preventDefault(); moveRandomly(); }, {passive:false});
+    btn.addEventListener('focus', moveRandomly);
+    btn.addEventListener('click', (e) => { e.preventDefault(); moveRandomly(); });
+    btn.addEventListener('keydown', (e) => { e.preventDefault(); moveRandomly(); });
+    setInterval(() => { if(Math.random() < 0.07) moveRandomly(); }, 700);
+  }
+
+  makeEvasive(no1, document.getElementById('controls1'));
+  makeEvasive(no2, document.getElementById('controls2'));
+
+  function celebrate(anchorBtn, funRow){
+    funRow.style.display = 'flex';
+    Array.from(funRow.children).forEach(el => el.classList.add('dance'));
+    createConfettiBurst(anchorBtn);
+    const rect = anchorBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    fwBurst(cx, cy);
+    setTimeout(()=> fwBurst(window.innerWidth/2, window.innerHeight/3), 120);
+    setTimeout(()=> fwBurst(window.innerWidth/3, window.innerHeight/2), 260);
+  }
+
+  yes1.addEventListener('click', (e) => {
+    celebrate(yes1, fun1);
+    setTimeout(() => {
+      fun1.style.display = 'none';
+      Array.from(fun1.children).forEach(el => el.classList.remove('dance'));
+      page1.style.display = 'none';
+      page2.style.display = 'flex';
+    }, 1400);
+  });
+
+  yes2.addEventListener('click', (e) => {
+    celebrate(yes2, fun2);
+
+    // Final details to display after the second yes
+    setTimeout(() => {
+      // Disable buttons so message remains
+      yes2.disabled = true;
+      no2.disabled = true;
+      // Build the message text (customize here)
+      const date = "14/02/2026";
+      const place = "NH Basketball Court";
+      finalDetails.innerHTML = `<div style="font-size:0.98rem">Time: <strong>${date}</strong></div>
+                                <div style="font-size:0.98rem; margin-top:6px">Place: <strong>${place}</strong></div>
+                                <div style="font-size:0.85rem; margin-top:10px; color:var(--muted); font-weight:600">See you there — wear something nice.</div>`;
+      // show with animation
+      finalDetails.classList.add('show');
+
+      // small extra confetti for effect
+      createConfettiBurst(yes2);
+    }, 900);
+  });
+
+  function createConfettiBurst(anchorBtn){
+    const rect = anchorBtn.getBoundingClientRect();
+    const originX = rect.left + rect.width/2;
+    const originY = rect.top + rect.height/2;
+    const colors = ['#ff6f9a','#ffd166','#7af2d6','#ffd4f2','#8a7aff'];
+    for(let i=0;i<28;i++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = originX + (Math.random()*60-30) + 'px';
+      el.style.top  = originY + (Math.random()*40-10) + 'px';
+      el.style.width = (6 + Math.random()*8) + 'px';
+      el.style.height = (10 + Math.random()*10) + 'px';
+      el.style.background = colors[Math.floor(Math.random()*colors.length)];
+      el.style.transform = `translateY(0) rotate(${Math.random()*360}deg)`;
+      el.style.animationDuration = (1.4 + Math.random()*1.1) + 's';
+      document.body.appendChild(el);
+      setTimeout(()=> { el.remove(); }, 2600);
+    }
+  }
+});
+
+/* Fireworks engine */
+const canvas = document.getElementById('fw');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+window.addEventListener('resize', () => { W = canvas.width = innerWidth; H = canvas.height = innerHeight; });
+
+let particles = [];
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+function fwBurst(clientX, clientY){
+  const cx = clientX;
+  const cy = clientY;
+  const shells = Math.floor(rand(3,6));
+  for(let s=0;s<shells;s++){
+    const hue = rand(0,360);
+    const count = Math.floor(rand(14,30));
+    for(let i=0;i<count;i++){
+      const angle = Math.random()*Math.PI*2;
+      const speed = rand(2,8) * (0.8 + Math.random()*0.8);
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: rand(50,130),
+        age: 0,
+        size: rand(1.6,3.8),
+        hue: hue + rand(-30,30),
+        decay: 0.985 + Math.random()*0.018
+      });
+    }
+  }
+}
+
+function tick(){
+  requestAnimationFrame(tick);
+  ctx.clearRect(0,0,W,H);
+  for(let i=particles.length-1;i>=0;i--){
+    const p = particles[i];
+    p.age++;
+    p.vy += 0.06;
+    p.vx *= p.decay;
+    p.vy *= p.decay;
+    p.x += p.vx;
+    p.y += p.vy;
+
+    const alpha = Math.max(0, 1 - p.age / p.life);
+    ctx.beginPath();
+    ctx.fillStyle = `hsla(${p.hue},85%,60%,${alpha})`;
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+    ctx.fill();
+
+    if(p.age > p.life) particles.splice(i,1);
+  }
+}
+tick();
+</script>
+</body>
+</html>
